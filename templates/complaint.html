@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="complaint-container">
+    <div class="complaint-header">
+        <h1>📋 نموذج تقديم الشكوى</h1>
+        <p>يرجى ملء النموذج بدقة. جميع البيانات محمية ومشفرة</p>
+    </div>
+    
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    
+    <div class="security-notice">
+        <h3>🔒 ضمانات الأمان والخصوصية</h3>
+        <ul>
+            <li>البيانات محمية بتشفير قوي</li>
+            <li>لا يتم حفظ معلومات شخصية قابلة للتتبع</li>
+            <li>الإرسال المباشر للمنظمات الدولية</li>
+            <li>يمكن استخدام أسماء مستعارة</li>
+        </ul>
+    </div>
+    
+    <form method="POST" class="complaint-form" id="complaintForm">
+        <div class="form-section">
+            <h3>معلومات أساسية</h3>
+            
+            <div class="form-group">
+                <label class="form-label">اسم الضحية (اختياري):</label>
+                <input type="text" name="victim_name" class="form-control" 
+                       placeholder="اتركه فارغاً للحفاظ على السرية">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label required">تاريخ الحادث:</label>
+                    <input type="date" name="incident_date" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">مكان الحادث:</label>
+                    <input type="text" name="location" class="form-control" 
+                           placeholder="المدينة، المنطقة، البلد" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">الجهة أو الأشخاص المسؤولون:</label>
+                <input type="text" name="perpetrators" class="form-control" 
+                       placeholder="الجهة الحكومية، المنظمة، أو الأشخاص المتورطون">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">نوع الانتهاك:</label>
+                <select name="violation_type" class="form-control">
+                    <option value="">اختر نوع الانتهاك</option>
+                    <option value="torture">التعذيب</option>
+                    <option value="detention">الاعتقال التعسفي</option>
+                    <option value="disappearance">الاختفاء القسري</option>
+                    <option value="execution">الإعدام خارج نطاق القانون</option>
+                    <option value="freedom_expression">قمع حرية التعبير</option>
+                    <option value="freedom_assembly">منع حرية التجمع</option>
+                    <option value="discrimination">التمييز</option>
+                    <option value="sexual_violence">العنف الجنسي</option>
+                    <option value="child_abuse">انتهاك حقوق الطفل</option>
+                    <option value="other">أخرى</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>تفاصيل الحادث</h3>
+            
+            <div class="form-group">
+                <label class="form-label required">تفاصيل الحادث:</label>
+                <textarea name="incident_details" class="form-control" rows="8" 
+                          placeholder="اكتب تفاصيل شاملة عن الحادث..." required></textarea>
+                <div class="character-counter">
+                    <span id="charCount">0</span> / 5000 حرف
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">الأدلة المتوفرة:</label>
+                <textarea name="evidence" class="form-control" rows="4" 
+                          placeholder="وصف الأدلة المتوفرة (صور، فيديوهات، شهود، وثائق...)"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>معلومات التواصل</h3>
+            
+            <div class="form-group">
+                <label class="form-label">بريد إلكتروني للتواصل (اختياري):</label>
+                <input type="email" name="contact_email" class="form-control" 
+                       placeholder="للحصول على تحديثات حول الشكوى">
+                <small class="form-help">نوصي باستخدام بريد إلكتروني آمن مثل ProtonMail</small>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>الجهة المستلمة</h3>
+            <p>اختر المنظمة الأنسب لنوع الانتهاك:</p>
+            
+            <div class="recipient-grid">
+                <label class="recipient-card">
+                    <input type="radio" name="recipient" value="OHCHR" required>
+                    <div class="recipient-content">
+                        <div class="recipient-icon">🏛️</div>
+                        <div class="recipient-name">مفوضية الأمم المتحدة</div>
+                        <div class="recipient-desc">لحقوق الإنسان</div>
+                    </div>
+                </label>
+                
+                <label class="recipient-card">
+                    <input type="radio" name="recipient" value="Amnesty" required>
+                    <div class="recipient-content">
+                        <div class="recipient-icon">🕊️</div>
+                        <div class="recipient-name">منظمة العفو الدولية</div>
+                        <div class="recipient-desc">Amnesty International</div>
+                    </div>
+                </label>
+                
+                <label class="recipient-card">
+                    <input type="radio" name="recipient" value="HRW" required>
+                    <div class="recipient-content">
+                        <div class="recipient-icon">👁️</div>
+                        <div class="recipient-name">هيومن رايتس ووتش</div>
+                        <div class="recipient-desc">Human Rights Watch</div>
+                    </div>
+                </label>
+                
+                <label class="recipient-card">
+                    <input type="radio" name="recipient" value="ICC" required>
+                    <div class="recipient-content">
+                        <div class="recipient-icon">⚖️</div>
+                        <div class="recipient-name">المحكمة الجنائية الدولية</div>
+                        <div class="recipient-desc">للجرائم الخطيرة</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">🔒 إرسال الشكوى</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">إلغاء</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

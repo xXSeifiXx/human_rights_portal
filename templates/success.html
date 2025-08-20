@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="success-container">
+    <div class="success-icon">✅</div>
+    <h1>تم إرسال الشكوى بنجاح!</h1>
+    
+    <div class="reference-info">
+        <h3>رقم المرجع:</h3>
+        <div class="reference-number" id="referenceNumber">{{ reference_number }}</div>
+        <button onclick="copyReference()" class="btn btn-copy" id="copyBtn">📋 نسخ الرقم</button>
+    </div>
+    
+    <div class="success-details">
+        <div class="detail-card">
+            <h4>📧 تم الإرسال</h4>
+            <p>تم تقديم شكواك بنجاح وستتم مراجعتها</p>
+        </div>
+        <div class="detail-card">
+            <h4>🔒 بيانات محمية</h4>
+            <p>جميع المعلومات محفوظة بأقوى معايير التشفير</p>
+        </div>
+        <div class="detail-card">
+            <h4>⏰ وقت المعالجة</h4>
+            <p>قد تستغرق المراجعة من أسبوعين إلى شهر</p>
+        </div>
+    </div>
+    
+    <div class="security-tips">
+        <h3>🛡️ نصائح أمنية مهمة</h3>
+        <ul>
+            <li>احفظ رقم المرجع في مكان آمن للمتابعة</li>
+            <li>امحي تاريخ التصفح لمزيد من الأمان</li>
+            <li>تجنب مناقشة التبليغ في وسائل غير آمنة</li>
+            <li>استخدم VPN أو Tor للزيارات المستقبلية</li>
+            <li>في حالة الخطر، اتصل بخط الطوارئ المحلي</li>
+        </ul>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">العودة للرئيسية</a>
+        <a href="{{ url_for('complaint') }}" class="btn btn-secondary">تقديم شكوى أخرى</a>
+    </div>
+</div>
+
+<script>
+function copyReference() {
+    const referenceNumber = "{{ reference_number }}";
+    navigator.clipboard.writeText(referenceNumber).then(function() {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✅ تم النسخ';
+        btn.style.backgroundColor = '#27ae60';
+        setTimeout(() => {
+            btn.textContent = '📋 نسخ الرقم';
+            btn.style.backgroundColor = '';
+        }, 2000);
+    }).catch(function() {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = referenceNumber;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('تم نسخ رقم المرجع');
+    });
+}
+</script>
+{% endblock %}

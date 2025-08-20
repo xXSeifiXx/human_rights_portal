@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>🛡️ بوابة حقوق الإنسان</h1>
+        <p class="hero-subtitle">منصة آمنة ومشفرة لتقديم الشكاوى ضد انتهاكات حقوق الإنسان</p>
+        
+        <div class="security-badges">
+            <div class="badge">🔒 تشفير متقدم</div>
+            <div class="badge">🔐 سرية تامة</div>
+            <div class="badge">🌐 إرسال دولي</div>
+            <div class="badge">⚡ آمن وسريع</div>
+        </div>
+        
+        <div class="hero-actions">
+            <a href="{{ url_for('complaint') }}" class="btn btn-primary btn-large">
+                📋 تقديم شكوى جديدة
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <h2>كيف نحمي خصوصيتك؟</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>تشفير البيانات</h3>
+            <p>جميع المعلومات يتم تشفيرها بأقوى معايير التشفير قبل الحفظ أو الإرسال</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🕶️</div>
+            <h3>إخفاء الهوية</h3>
+            <p>لا نحفظ عناوين IP أو معلومات شخصية يمكن تتبعها</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>منظمات دولية</h3>
+            <p>إرسال مباشر للمنظمات الدولية المتخصصة في حقوق الإنسان</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>استجابة سريعة</h3>
+            <p>معالجة فورية للشكاوى العاجلة والحالات الطارئة</p>
+        </div>
+    </div>
+</div>
+
+<div class="action-section">
+    <h2>المنظمات المدعومة</h2>
+    <div class="orgs-grid">
+        <div class="org-card">
+            <div class="org-icon">🏛️</div>
+            <div class="org-name">مفوضية الأمم المتحدة</div>
+            <div class="org-desc">لحقوق الإنسان</div>
+        </div>
+        <div class="org-card">
+            <div class="org-icon">🕊️</div>
+            <div class="org-name">منظمة العفو الدولية</div>
+            <div class="org-desc">Amnesty International</div>
+        </div>
+        <div class="org-card">
+            <div class="org-icon">👁️</div>
+            <div class="org-name">هيومن رايتس ووتش</div>
+            <div class="org-desc">Human Rights Watch</div>
+        </div>
+        <div class="org-card">
+            <div class="org-icon">⚖️</div>
+            <div class="org-name">المحكمة الجنائية الدولية</div>
+            <div class="org-desc">للجرائم الخطيرة</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

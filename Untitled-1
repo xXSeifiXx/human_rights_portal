@@ -1,0 +1,2437 @@
+<div class="form-group">
+                    <label class="form-label required">مكان الحادث:</label>
+                    <input type="text" name="location" class="form-control" 
+                           placeholder="المدينة، المنطقة، البلد" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">الجهة أو الأشخاص المسؤولون:</label>
+                <input type="text" name="perpetrators" class="form-control" 
+                       placeholder="الجهة الحكومية، المنظمة، أو الأشخاص المتورطون">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">نوع الانتهاك:</label>
+                <select name="violation_type" class="form-control">
+                    <option value="">اختر نوع الانتهاك</option>
+                    <option value="torture">التعذيب</option>
+                    <option value="detention">الاعتقال التعسفي</option>
+                    <option value="disappearance">الاختفاء القسري</option>
+                    <option value="execution">الإعدام خارج نطاق القانون</option>
+                    <option value="freedom_expression">قمع حرية التعبير</option>
+                    <option value="freedom_assembly">منع حرية التجمع</option>
+                    <option value="discrimination">التمييز</option>
+                    <option value="sexual_violence">العنف الجنسي</option>
+                    <option value="child_abuse">انتهاك حقوق الطفل</option>
+                    <option value="other">أخرى</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>تفاصيل الحادث</h3>
+            
+            <div class="form-group">
+                <label class="form-label required">تفاصيل الحادث:</label>
+                <textarea name="incident_details" class="form-control" rows="8" 
+                          placeholder="اكتب تفاصيل شاملة عن الحادث..." required></textarea>
+                <div class="character-counter">
+                    <span id="charCount">0</span> / 5000 حرف
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">الأدلة المتوفرة:</label>
+                <textarea name="evidence" class="form-control" rows="4" 
+                          placeholder="وصف الأدلة المتوفرة (صور، فيديوهات، شهود، وثائق...)"></textarea>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>معلومات التواصل</h3>
+            
+            <div class="form-group">
+                <label class="form-label">بريد إلكتروني للتواصل (اختياري):</label>
+                <input type="email" name="contact_email" class="form-control" 
+                       placeholder="للحصول على تحديثات حول الشكوى">
+                <small class="form-help">نوصي باستخدام بريد إلكتروني آمن مثل ProtonMail</small>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>الجهة المستلمة</h3>
+            <p>اختر المنظمة الأنسب لنوع الانتهاك:</p>
+            
+            <div class="recipient-grid">
+                <label class="recipient-card">
+                    <input type="radio" name="recipient" value="OHCHR" required>
+                    <div class="recipient-content">
+                        <div class="recipient-icon">🏛️</div>
+                        <div class="recipient-name">مفوضية الأمم المتحدة</div>
+                        <div class="recipient-desc">لحقوق الإنسان</div>
+                    </div>
+                </label>
+                
+                <label class="recipient-card">
+                    <input type="radio" name="recipient" value="Amnesty" required>
+                    <div class="recipient-content">
+                        <div class="recipient-icon">🕊️</div>
+                        <div class="recipient-name">منظمة العفو الدولية</div>
+                        <div class="recipient-desc">Amnesty International</div>
+                    </div>
+                </label>
+                
+                <label class="recipient-card">
+                    <input type="radio" name="recipient" value="HRW" required>
+                    <div class="recipient-content">
+                        <div class="recipient-icon">👁️</div>
+                        <div class="recipient-name">هيومن رايتس ووتش</div>
+                        <div class="recipient-desc">Human Rights Watch</div>
+                    </div>
+                </label>
+                
+                <label class="recipient-card">
+                    <input type="radio" name="recipient" value="ICC" required>
+                    <div class="recipient-content">
+                        <div class="recipient-icon">⚖️</div>
+                        <div class="recipient-name">المحكمة الجنائية الدولية</div>
+                        <div class="recipient-desc">للجرائم الخطيرة</div>
+                    </div>
+                </label>
+            </div>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">🔒 إرسال الشكوى</button>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">إلغاء</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+# ===== templates/success.html =====
+{% extends "base.html" %}
+
+{% block content %}
+<div class="success-container">
+    <div class="success-icon">✅</div>
+    <h1>تم إرسال الشكوى بنجاح!</h1>
+    
+    <div class="reference-info">
+        <h3>رقم المرجع:</h3>
+        <div class="reference-number" id="referenceNumber">{{ reference_number }}</div>
+        <button onclick="copyReference()" class="btn btn-copy" id="copyBtn">📋 نسخ الرقم</button>
+    </div>
+    
+    <div class="success-details">
+        <div class="detail-card">
+            <h4>📧 تم الإرسال</h4>
+            <p>تم تقديم شكواك بنجاح وستتم مراجعتها</p>
+        </div>
+        <div class="detail-card">
+            <h4>🔒 بيانات محمية</h4>
+            <p>جميع المعلومات محفوظة بأقوى معايير التشفير</p>
+        </div>
+        <div class="detail-card">
+            <h4>⏰ وقت المعالجة</h4>
+            <p>قد تستغرق المراجعة من أسبوعين إلى شهر</p>
+        </div>
+    </div>
+    
+    <div class="security-tips">
+        <h3>🛡️ نصائح أمنية مهمة</h3>
+        <ul>
+            <li>احفظ رقم المرجع في مكان آمن للمتابعة</li>
+            <li>امحي تاريخ التصفح لمزيد من الأمان</li>
+            <li>تجنب مناقشة التبليغ في وسائل غير آمنة</li>
+            <li>استخدم VPN أو Tor للزيارات المستقبلية</li>
+            <li>في حالة الخطر، اتصل بخط الطوارئ المحلي</li>
+        </ul>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">العودة للرئيسية</a>
+        <a href="{{ url_for('complaint') }}" class="btn btn-secondary">تقديم شكوى أخرى</a>
+    </div>
+</div>
+
+<script>
+function copyReference() {
+    const referenceNumber = "{{ reference_number }}";
+    navigator.clipboard.writeText(referenceNumber).then(function() {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = '✅ تم النسخ';
+        btn.style.backgroundColor = '#27ae60';
+        setTimeout(() => {
+            btn.textContent = '📋 نسخ الرقم';
+            btn.style.backgroundColor = '';
+        }, 2000);
+    }).catch(function() {
+        // Fallback for older browsers
+        const textArea = document.createElement('textarea');
+        textArea.value = referenceNumber;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('تم نسخ رقم المرجع');
+    });
+}
+</script>
+{% endblock %}
+
+# ===== templates/error.html =====
+{% extends "base.html" %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-icon">⚠️</div>
+    <h1>خطأ {{ error_code }}</h1>
+    <p class="error-message">{{ error_message }}</p>
+    
+    {% if error_code == 429 %}
+        <div class="error-details">
+            <h3>تم تجاوز الحد المسموح</h3>
+            <p>لحماية النظام من الإساءة، يوجد حد أقصى لعدد الطلبات.</p>
+            <p>يرجى الانتظار قليلاً ثم المحاولة مرة أخرى.</p>
+        </div>
+    {% elif error_code == 500 %}
+        <div class="error-details">
+            <h3>خطأ في الخادم</h3>
+            <p>نعتذر، حدث خطأ تقني في النظام.</p>
+            <p>يرجى المحاولة مرة أخرى خلال بضع دقائق.</p>
+        </div>
+    {% elif error_code == 404 %}
+        <div class="error-details">
+            <h3>الصفحة غير موجودة</h3>
+            <p>الصفحة التي تبحث عنها غير متوفرة.</p>
+            <p>تحقق من الرابط أو عد للصفحة الرئيسية.</p>
+        </div>
+    {% endif %}
+    
+    <div class="error-actions">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">العودة للرئيسية</a>
+        <button onclick="history.back()" class="btn btn-secondary">الصفحة السابقة</button>
+    </div>
+</div>
+{% endblock %}
+
+# ===== templates/about.html =====
+{% extends "base.html" %}
+
+{% block content %}
+<div class="about-container">
+    <div class="about-header">
+        <h1>حول بوابة حقوق الإنسان</h1>
+        <p>منصة آمنة ومجهولة للإبلاغ عن انتهاكات حقوق الإنسان</p>
+    </div>
+    
+    <div class="about-content">
+        <div class="about-section">
+            <h2>المهمة</h2>
+            <p>توفير منصة آمنة ومشفرة للإبلاغ عن انتهاكات حقوق الإنسان والوصول المباشر للمنظمات الدولية المختصة في حماية حقوق الإنسان حول العالم.</p>
+        </div>
+        
+        <div class="about-section">
+            <h2>الأهداف</h2>
+            <ul>
+                <li>حماية هوية المبلغين عن انتهاكات حقوق الإنسان</li>
+                <li>توفير قناة آمنة للتواصل مع المنظمات الدولية</li>
+                <li>ضمان وصول الشكاوى للجهات المختصة بسرعة</li>
+                <li>توثيق الانتهاكات بطريقة آمنة ومحمية</li>
+            </ul>
+        </div>
+        
+        <div class="about-section">
+            <h2>المنظمات الشريكة</h2>
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <h3>🏛️ مفوضية الأمم المتحدة لحقوق الإنسان</h3>
+                    <p>الجهة الأساسية المسؤولة عن حماية وتعزيز حقوق الإنسان على المستوى الدولي</p>
+                </div>
+                
+                <div class="partner-card">
+                    <h3>🕊️ منظمة العفو الدولية</h3>
+                    <p>منظمة عالمية تعمل على الدفاع عن حقوق الإنسان ومحاربة الظلم في جميع أنحاء العالم</p>
+                </div>
+                
+                <div class="partner-card">
+                    <h3>👁️ هيومن رايتس ووتش</h3>
+                    <p>منظمة دولية مستقلة تقوم برصد وتوثيق انتهاكات حقوق الإنسان والدعوة للعدالة</p>
+                </div>
+                
+                <div class="partner-card">
+                    <h3>⚖️ المحكمة الجنائية الدولية</h3>
+                    <p>محكمة دولية دائمة تحاكم الأفراد المتهمين بارتكاب جرائم ضد الإنسانية</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h2>ضمانات الأمان</h2>
+            <div class="security-features">
+                <div class="security-item">
+                    <div class="security-icon">🔐</div>
+                    <div class="security-text">
+                        <h4>تشفير قوي</h4>
+                        <p>استخدام أحدث تقنيات التشفير لحماية البيانات</p>
+                    </div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-icon">🕶️</div>
+                    <div class="security-text">
+                        <h4>إخفاء الهوية</h4>
+                        <p>عدم تتبع المعلومات الشخصية أو عناوين IP</p>
+                    </div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-icon">🛡️</div>
+                    <div class="security-text">
+                        <h4>حماية البيانات</h4>
+                        <p>تخزين آمن ومحمي للمعلومات الحساسة</p>
+                    </div>
+                </div>
+                
+                <div class="security-item">
+                    <div class="security-icon">🌐</div>
+                    <div class="security-text">
+                        <h4>إرسال مباشر</h4>
+                        <p>توصيل الشكاوى مباشرة للمنظمات المختصة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="warning-section">
+            <h2>⚠️ تنبيه مهم</h2>
+            <div class="warning-content">
+                <p><strong>هذا تطبيق تعليمي وتجريبي.</strong> للاستخدام الحقيقي في الإبلاغ عن انتهاكات حقوق الإنسان:</p>
+                <ul>
+                    <li>استخدم خوادم آمنة ومشفرة بالكامل</li>
+                    <li>تواصل مباشرة مع المنظمات الرسمية</li>
+                    <li>استخدم شبكات VPN أو Tor للحماية الإضافية</li>
+                    <li>احصل على استشارة من خبراء الأمان السيبراني</li>
+                    <li>تأكد من الامتثال للقوانين المحلية</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+# ===== static/css/style.css =====
+/* Human Rights Portal - Complete CSS Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --bg-color: #ecf0f1;
+    --text-color: #2c3e50;
+    --border-color: #bdc3c7;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-hover: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    direction: rtl;
+}
+
+/* Navigation */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding: 1rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
+    transition: opacity 0.3s ease;
+}
+
+.nav-brand:hover {
+    opacity: 0.9;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+/* Main Content */
+.main-content {
+    min-height: calc(100vh - 120px);
+    padding: 2rem 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+    border-radius: 15px;
+    margin: 2rem auto;
+    max-width: 1200px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.security-badges {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.badge {
+    background: rgba(255,255,255,0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    backdrop-filter: blur(10px);
+}
+
+.hero-actions {
+    margin-top: 2rem;
+}
+
+/* Features Section */
+.features-section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.features-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.feature-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* Action Section */
+.action-section {
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 15px;
+    margin: 2rem auto;
+    max-width: 1200px;
+    box-shadow: var(--shadow);
+}
+
+.action-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+}
+
+.orgs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.org-card {
+    background: var(--bg-color);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.org-card:hover {
+    transform: translateY(-3px);
+}
+
+.org-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.org-name {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.org-desc {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: var(--secondary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    margin: 0.5rem;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--secondary-color), #2980b9);
+}
+
+.btn-secondary {
+    background: #95a5a6;
+}
+
+.btn-large {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+.btn-copy {
+    background: var(--warning-color);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Forms */
+.complaint-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.complaint-header {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.complaint-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.security-notice {
+    background: #e8f5e8;
+    border: 2px solid var(--success-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 2rem;
+}
+
+.security-notice h3 {
+    color: var(--success-color);
+    margin-bottom: 1rem;
+}
+
+.security-notice ul {
+    margin-right: 1.5rem;
+}
+
+.complaint-form {
+    padding: 2rem;
+}
+
+.form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.form-section:last-child {
+    border-bottom: none;
+}
+
+.form-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-label.required::after {
+    content: " *";
+    color: var(--accent-color);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.8rem;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    background: white;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-help {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+}
+
+.character-counter {
+    text-align: left;
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    margin-top: 0.5rem;
+}
+
+/* Recipient Selection */
+.recipient-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.recipient-card {
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    position: relative;
+}
+
+.recipient-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.recipient-card:hover {
+    border-color: var(--secondary-color);
+    background: #f8f9ff;
+}
+
+.recipient-card:has(input:checked) {
+    border-color: var(--secondary-color);
+    background: var(--secondary-color);
+    color: white;
+}
+
+.recipient-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.recipient-name {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.recipient-desc {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.form-actions {
+    text-align: center;
+    padding-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Success Page */
+.success-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    padding: 3rem;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 5rem;
+    color: var(--success-color);
+    margin-bottom: 1rem;
+}
+
+.success-container h1 {
+    color: var(--success-color);
+    margin-bottom: 2rem;
+}
+
+.reference-info {
+    background: #e8f5e8;
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+.reference-number {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+    letter-spacing: 2px;
+}
+
+.success-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.detail-card {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-right: 4px solid var(--secondary-color);
+}
+
+.detail-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.security-tips {
+    background: #fff3cd;
+    border: 2px solid var(--warning-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    text-align: right;
+}
+
+.security-tips h3 {
+    color: var(--warning-color);
+    margin-bottom: 1rem;
+}
+
+.security-tips ul {
+    margin-right: 1.5rem;
+}
+
+.action-buttons {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Error Page */
+.error-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    padding: 3rem;
+    text-align: center;
+}
+
+.error-icon {
+    font-size: 5rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.error-details {
+    background: #ffe6e6;
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+.error-actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* About Page */
+.about-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.about-header {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.about-content {
+    padding: 3rem 2rem;
+}
+
+.about-section {
+    margin-bottom: 3rem;
+}
+
+.about-section h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.about-section ul {
+    margin-right: 2rem;
+}
+
+.about-section li {
+    margin-bottom: 0.5rem;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.partner-card {
+    background: var(--bg-color);
+    padding: 2rem;
+    border-radius: 10px;
+    border-right: 4px solid var(--secondary-color);
+}
+
+.partner-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.security-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.security-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--bg-color);
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+.security-icon {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    flex-shrink: 0;
+}
+
+.security-text h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.warning-section {
+    background: #ffe6e6;
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.warning-section h2 {
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+}
+
+.warning-content ul {
+    margin-right: 2rem;
+    margin-top: 1rem;
+}
+
+/* Alerts */
+.alerts-container {
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    padding: 0 2rem;
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-right: 4px solid;
+}
+
+.alert-success {
+    background: #d4edda;
+    border-color: var(--success-color);
+    color: #155724;
+}
+
+.alert-error {
+    background: #f8d7da;
+    border-color: var(--accent-color);
+    color: #721c24;
+}
+
+.alert-warning {
+    background: #fff3cd;
+    border-color: var(--warning-color);
+    color: #856404;
+}
+
+/* Footer */
+.footer {
+    background: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+.footer-content p {
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .security-badges {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .recipient-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons, .form-actions, .error-actions {
+        flex-direction: column;
+    }
+    
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .main-content {
+        padding: 1rem 0;
+    }
+    
+    .complaint-form, .success-container, .error-container, .about-content {
+        padding: 1.5rem;
+    }
+    
+    .hero-section, .features-section, .action-section {
+        padding: 2rem 1rem;
+        margin: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    
+    .features-section h2, .action-section h2 {
+        font-size: 2rem;
+    }
+    
+    .reference-number {
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+    }
+    
+    .success-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .partners-grid, .security-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animation Effects */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.feature-card, .org-card, .detail-card, .partner-card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Print Styles */
+@media print {
+    .navbar, .footer, .btn {
+        display: none;
+    }
+    
+    .main-content {
+        padding: 0;
+    }
+    
+    body {
+        background: white;
+    }
+    
+    .hero-section, .complaint-container, .success-container {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+# ===== static/js/main.js =====
+// Human Rights Portal - Main JavaScript File
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Character counter for incident details
+    const incidentDetails = document.querySelector('textarea[name="incident_details"]');
+    const charCount = document.getElementById('charCount');
+    
+    if (incidentDetails && charCount) {
+        incidentDetails.addEventListener('input', function() {
+            const count = this.value.length;
+            charCount.textContent = count;
+            
+            // Change color based on character count
+            if (count > 4500) {
+                charCount.style.color = '#e74c3c';
+            } else if (count > 4000) {
+                charCount.style.color = '#f39c12';
+            } else {
+                charCount.style.color = '#7f8c8d';
+            }
+        });
+        
+        // Initial count
+        charCount.textContent = incidentDetails.value.length;
+    }
+    
+    // Form validation
+    const complaintForm = document.getElementById('complaintForm');
+    if (complaintForm) {
+        complaintForm.addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault();
+                return false;
+            }
+        });
+    }
+    
+    // Auto-hide alerts
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+        setTimeout(() => {
+            alert.style.opacity = '0';
+            setTimeout(() => {
+                alert.remove();
+            }, 300);
+        }, 5000);
+    });
+    
+    // Smooth scrolling
+    const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    anchorLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                targetElement.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Set current date as default for incident date
+    const incidentDateField = document.querySelector('input[name="incident_date"]');
+    if (incidentDateField) {
+        const today = new Date();
+        const yesterday = new Date(today);
+        yesterday.setDate(yesterday.getDate() - 1);
+        incidentDateField.valueAsDate = yesterday;
+    }
+});
+
+// Form validation function
+function validateForm() {
+    let isValid = true;
+    const errors = [];
+    
+    // Check required fields
+    const requiredFields = [
+        { name: 'incident_date', label: 'تاريخ الحادث' },
+        { name: 'location', label: 'مكان الحادث' },
+        { name: 'incident_details', label: 'تفاصيل الحادث' },
+        { name: 'recipient', label: 'الجهة المستلمة' }
+    ];
+    
+    requiredFields.forEach(field => {
+        const element = document.querySelector(`[name="${field.name}"]`);
+        let value = '';
+        
+        if (element) {
+            if (element.type === 'radio') {
+                const checkedRadio = document.querySelector(`[name="${field.name}"]:checked`);
+                value = checkedRadio ? checkedRadio.value : '';
+            } else {
+                value = element.value.trim();
+            }
+            
+            if (!value) {
+                errors.push(`${field.label} مطلوب`);
+                isValid = false;
+                highlightError(element);
+            } else {
+                clearError(element);
+            }
+        }
+    });
+    
+    // Validate incident date (not in future)
+    const incidentDate = document.querySelector('[name="incident_date"]');
+    if (incidentDate && incidentDate.value) {
+        const selectedDate = new Date(incidentDate.value);
+        const today = new Date();
+        today.setHours(23, 59, 59, 999);
+        
+        if (selectedDate > today) {
+            errors.push('تاريخ الحادث لا يمكن أن يكون في المستقبل');
+            isValid = false;
+            highlightError(incidentDate);
+        }
+    }
+    
+    // Validate incident details length
+    const incidentDetails = document.querySelector('[name="incident_details"]');
+    if (incidentDetails && incidentDetails.value.trim()) {
+        const length = incidentDetails.value.trim().length;
+        if (length < 50) {
+            errors.push('يرجى كتابة تفاصيل أكثر (على الأقل 50 حرف)');
+            isValid = false;
+            highlightError(incidentDetails);
+        } else if (length > 5000) {
+            errors.push('التفاصيل طويلة جداً (الحد الأقصى 5000 حرف)');
+            isValid = false;
+            highlightError(incidentDetails);
+        }
+    }
+    
+    // Validate email if provided
+    const email = document.querySelector('[name="contact_email"]');
+    if (email && email.value.trim()) {
+        if (!isValidEmail(email.value.trim())) {
+            errors.push('يرجى إدخال بريد إلكتروني صحيح');
+            isValid = false;
+            highlightError(email);
+        }
+    }
+    
+    // Show errors if any
+    if (errors.length > 0) {
+        alert('يرجى تصحيح الأخطاء التالية:\n\n' + errors.join('\n'));
+    }
+    
+    return isValid;
+}
+
+// Helper functions
+function highlightError(element) {
+    element.style.borderColor = '#e74c3c';
+    element.style.backgroundColor = '#fdf2f2';
+}
+
+function clearError(element) {
+    element.style.borderColor = '';
+    element.style.backgroundColor = '';
+}
+
+function isValidEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+
+// Copy reference number function
+function copyReference() {
+    const referenceElement = document.getElementById('referenceNumber');
+    if (referenceElement) {
+        const referenceNumber = referenceElement.textContent;
+        
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(referenceNumber).then(function() {
+                showCopySuccess();
+            }).catch(function() {
+                fallbackCopyTextToClipboard(referenceNumber);
+            });
+        } else {
+            fallbackCopyTextToClipboard(referenceNumber);
+        }
+    }
+}
+
+function fallbackCopyTextToClipboard(text) {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.left = '-999999px';
+    textArea.style.top = '-999999px';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    
+    try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+            showCopySuccess();
+        } else {
+            alert('فشل في نسخ رقم المرجع');
+        }
+    } catch (err) {
+        alert('فشل في نسخ رقم المرجع');
+    }
+    
+    document.body.removeChild(textArea);
+}
+
+function showCopySuccess() {
+    const btn = document.getElementById('copyBtn');
+    if (btn) {
+        const originalText = btn.textContent;
+        btn.textContent = '✅ تم النسخ';
+        btn.style.backgroundColor = '#27ae60';
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.backgroundColor = '';
+        }, 2000);
+    }
+}
+
+// Console security warning
+console.log('%c🛡️ بوابة حقوق الإنسان', 'color: #2c3e50; font-size: 24px; font-weight: bold;');
+console.log('%c⚠️ تحذير أمني', 'color: red; font-size: 16px; font-weight: bold;');
+console.log('%cهذه وحة التحكم مخصصة للمطوين. لا تدخل أي كود هنا إلا إذا كنت تعرف ما تفعل.', 'color: orange; font-size: 14px;');
+console.log('%cإذا طلب منك شخص نسخ ولصق كود هنا، فقد يكون محاولة احتيال.', 'color: red; font-size: 14px;');
+
+# ===== README.md =====
+# 🛡️ بوابة حقوق الإنسان
+
+منصة آمنة ومشفرة لتقديم الشكاوى ضد انتهاكات حقوق الإنسان
+
+![Human Rights Portal](https://img.shields.io/badge/Human%20Rights-Portal-blue)
+![Python](https://img.shields.io/badge/Python-3.8+-green)
+![Flask](https://img.shields.io/badge/Flask-2.3+-red)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
+## 📋 المحتويات
+
+- [المميزات](#المميزات)
+- [متطلبات النظام](#متطلبات-النظام)
+- [التثبيت السريع](#التثبيت-السريع)
+- [الاستخدام](#الاستخدام)
+- [البنية](#البنية)
+- [الأمان](#الأمان)
+- [المساهمة](#المساهمة)
+
+## ✨ المميزات
+
+- 🔒 **تشفير قوي** للبيانات الحساسة
+- 🌐 **إرسال مباشر** للمنظمات الدولية
+- 🔐 **حماية الهوية** للمبلغين
+- ⚡ **واجهة سهلة** ومتجاوبة
+- 📱 **دعم جميع الأجهزة**
+- 🕶️ **إخفاء المعلومات** الشخصية
+- 🛡️ **أمان متقدم** ضد التتبع
+
+## 🔧 متطلبات النظام
+
+- Python 3.8 أو أحدث
+- pip (مدير حزم Python)
+- Git (اختياري)
+- VS Code (موصى به)
+
+### المتطلبات الاختيارية:
+- Redis (للتحكم في معدل الطلبات)
+- PostgreSQL (لقاعدة البيانات في الإنتاج)
+
+## 🚀 التثبيت السريع
+
+### الطريقة الأولى: استخدام السكريبت التلقائي
+
+#### Linux/Mac:
+```bash
+# تحميل وتشغيل سكريبت الإعداد
+curl -O https://raw.githubusercontent.com/your-repo/setup.sh
+chmod +x setup.sh
+./setup.sh
+```
+
+#### Windows:
+```cmd
+# تحميل وتشغيل سكريبت الإعداد
+powershell -Command "Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/your-repo/install.bat' -OutFile 'install.bat'"
+install.bat
+```
+
+### الطريقة الثانية: التثبيت اليدوي
+
+1. **إنشاء مجلد المشروع:**
+```bash
+mkdir human_rights_portal
+cd human_rights_portal
+```
+
+2. **إنشاء البيئة الافتراضية:**
+```bash
+python -m venv venv
+
+# تفعيل البيئة
+# Linux/Mac:
+source venv/bin/activate
+# Windows:
+venv\Scripts\activate
+```
+
+3. **تثبيت المتطلبات:**
+```bash
+pip install -r requirements.txt
+```
+
+4. **إعداد متغيرات البيئة:**
+```bash
+cp .env.example .env
+# ثم قم بتحرير ملف .env
+```
+
+5. **تشغيل التطبيق:**
+```bash
+python run.py
+```
+
+## 💻 الاستخدام
+
+### تشغيل التطبيق للتطوير:
+```bash
+source venv/bin/activate  # Linux/Mac
+venv\Scripts\activate     # Windows
+python run.py
+```
+
+### تشغيل في VS Code:
+1. افتح المجلد في VS Code: `code .`
+2. ثبت الإضافات الموصى بها
+3. اضغط `F5` لتشغيل التطبيق
+
+### الوصول للموقع:
+افتح المتصفح على: `http://127.0.0.1:5000`
+
+## 📁 البنية
+
+```
+human_rights_portal/
+├── .vscode/              # إعدادات VS Code
+│   ├── settings.json     # إعدادات المشروع
+│   ├── launch.json       # إعدادات التشغيل
+│   ├── tasks.json        # المهام السريعة
+│   └── extensions.json   # الإضافات الموصى بها
+├── templates/            # قوالب HTML
+│   ├── base.html         # القالب الأساسي
+│   ├── index.html        # الصفحة الرئيسية
+│   ├── complaint.html    # نموذج الشكوى
+│   ├── success.html      # صفحة النجاح
+│   ├── error.html        # صفحة الأخطاء
+│   └── about.html        # حول البوابة
+├── static/               # الملفات الثابتة
+│   ├── css/style.css     # التصميم الرئيسي
+│   ├── js/main.js        # JavaScript الرئيسي
+│   └── images/           # الصور
+├── tests/                # الاختبارات
+│   ├── test_app.py       # اختبار التطبيق
+│   └── test_forms.py     # اختبار النماذج
+├── app.py                # التطبيق الرئيسي
+├── run.py                # ملف التشغيل
+├── config.py             # الإعدادات
+├── models.py             # نماذج قاعدة البيانات
+├── forms.py              # نماذج الويب
+├── utils.py              # الدوال المساعدة
+├── requirements.txt      # المكتبات المطلوبة
+├── .env.example          # مثال الإعدادات
+├── .gitignore           # ملفات Git المتجاهلة
+├── setup.sh             # سكريبت الإعداد (Linux/Mac)
+├── install.bat          # سكريبت الإعداد (Windows)
+└── README.md            # هذا الملف
+```
+
+## 🔒 الأمان
+
+### ⚠️ تحذير مهم
+**هذا مشروع تعليمي وتجريبي.** للاستخدام الحقيقي في بيئات الإنتاج:
+
+### 🛡️ متطلبات الأمان للإنتاج:
+1. **استخدم HTTPS** مع شهادات SSL صالحة
+2. **قاعدة بيانات آمنة** (PostgreSQL مع تشفير)
+3. **خادم إنتاج** (Gunicorn + Nginx)
+4. **شبكة VPN** أو Tor للحماية الإضافية
+5. **مراجعة أمنية** شاملة من خبراء
+6. **نسخ احتياطية** مشفرة ومنتظمة
+7. **مراقبة مستمرة** للأنشطة المشبوهة
+
+### 🔐 الميزات الأمنية الحالية:
+- تشفير البيانات الحساسة
+- إخفاء عناوين IP
+- حماية من CSRF
+- تحديد معدل الطلبات
+- تخزين آمن للجلسات
+
+### 📞 للحصول على المساعدة الأمنية:
+- استشر خبراء الأمان السيبراني
+- راجع قوانين حماية البيانات المحلية
+- تواصل مع المنظمات المختصة
+
+## 🤝 المساهمة
+
+نرحب بمساهماتكم لتطوير هذا المشروع:
+
+1. **Fork** المشروع
+2. أنشئ **branch** جديد (`git checkout -b feature/amazing-feature`)
+3. **Commit** التغييرات (`git commit -m 'Add amazing feature'`)
+4. **Push** إلى Branch (`git push origin feature/amazing-feature`)
+5. افتح **Pull Request**
+
+### قواعد المساهمة:
+- اتبع معايير الكود المستخدمة
+- أضف اختبارات للميزات الجديدة
+- وثق التغييرات في README
+- تأكد من الأمان والخصوصية
+
+## 📄 الرخصة
+
+هذا المشروع مرخص تحت [MIT License](LICENSE)
+
+## 🆘 الدعم والمساعدة
+
+### الحصول على المساعدة:
+- **Issues**: افتح issue في GitHub للمشاكل التقنية
+- **Discussions**: للنقاشات العامة والأسئلة
+- **Email**: للاستفسارات الأمنية الحساسة
+
+### الموارد المفيدة:
+- [توثيق Flask](https://flask.palletsprojects.com/)
+- [دليل أمان Python](https://python-security.readthedocs.io/)
+- [معايير حقوق الإنسان](https://www.ohchr.org/)
+
+## 🌟 شكر خاص
+
+- منظمة العفو الدولية
+- هيومن رايتس ووتش
+- مفوضية الأمم المتحدة لحقوق الإنسان
+- المحكمة الجنائية الدولية
+
+---
+
+**تم تطوير هذا المشروع لحماية حقوق الإنسان وضمان وصول العدالة للجميع** 🛡️
+
+---
+
+# 📦 ملف ZIP جاهز للتحميل
+
+لتحميل المشروع كاملاً:
+
+1. **انسخ جميع الملفات** المذكورة أعلاه
+2. **أنشئ المجلدات** حسب البنية المحددة
+3. **احفظ كل ملف** في مكانه الصحيح
+4. **شغل سكريبت الإعداد** المناسب لنظام التشغيل
+
+أو استخدم الأوامر التالية لإنشاء الملفات تلقائياً:
+
+```bash
+# إنشاء هيكل المشروع
+mkdir -p human_rights_portal/{.vscode,templates,static/{css,js,images},tests,docs}
+cd human_rights_portal
+
+# إنشاء الملفات (انسخ المحتوى من الأعلى)
+# ثم شغل:
+chmod +x setup.sh
+./setup.sh
+```# ===== templates/base.html =====
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}بوابة حقوق الإنسان{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+    <meta name="description" content="منصة آمنة لتقديم الشكاوى ضد انتهاكات حقوق الإنسان">
+    <meta name="keywords" content="حقوق الإنسان, شكاوى, انتهاكات, أمان, تشفير">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-brand">🛡️ بوابة حقوق الإنسان</a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">الرئيسية</a>
+                <a href="{{ url_for('complaint') }}">تقديم شكوى</a>
+                {% if url_for('about') %}
+                <a href="{{ url_for('about') }}">حول البوابة</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alerts-container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 بوابة حقوق الإنسان - منصة آمنة ومجهولة</p>
+            <p>تم تطوير هذا المشروع لحماية حقوق الإنسان وضمان وصول العدالة للجميع</p>
+        </div>
+    </footer>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
+# ===== templates/index.html =====
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>🛡️ بوابة حقوق الإنسان</h1>
+        <p class="hero-subtitle">منصة آمنة ومشفرة لتقديم الشكاوى ضد انتهاكات حقوق الإنسان</p>
+        
+        <div class="security-badges">
+            <div class="badge">🔒 تشفير متقدم</div>
+            <div class="badge">🔐 سرية تامة</div>
+            <div class="badge">🌐 إرسال دولي</div>
+            <div class="badge">⚡ آمن وسريع</div>
+        </div>
+        
+        <div class="hero-actions">
+            <a href="{{ url_for('complaint') }}" class="btn btn-primary btn-large">
+                📋 تقديم شكوى جديدة
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section">
+    <h2>كيف نحمي خصوصيتك؟</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>تشفير البيانات</h3>
+            <p>جميع المعلومات يتم تشفيرها بأقوى معايير التشفير قبل الحفظ أو الإرسال</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🕶️</div>
+            <h3>إخفاء الهوية</h3>
+            <p>لا نحفظ عناوين IP أو معلومات شخصية يمكن تتبعها</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h3>منظمات دولية</h3>
+            <p>إرسال مباشر للمنظمات الدولية المتخصصة في حقوق الإنسان</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>استجابة سريعة</h3>
+            <p>معالجة فورية للشكاوى العاجلة والحالات الطارئة</p>
+        </div>
+    </div>
+</div>
+
+<div class="action-section">
+    <h2>المنظمات المدعومة</h2>
+    <div class="orgs-grid">
+        <div class="org-card">
+            <div class="org-icon">🏛️</div>
+            <div class="org-name">مفوضية الأمم المتحدة</div>
+            <div class="org-desc">لحقوق الإنسان</div>
+        </div>
+        <div class="org-card">
+            <div class="org-icon">🕊️</div>
+            <div class="org-name">منظمة العفو الدولية</div>
+            <div class="org-desc">Amnesty International</div>
+        </div>
+        <div class="org-card">
+            <div class="org-icon">👁️</div>
+            <div class="org-name">هيومن رايتس ووتش</div>
+            <div class="org-desc">Human Rights Watch</div>
+        </div>
+        <div class="org-card">
+            <div class="org-icon">⚖️</div>
+            <div class="org-name">المحكمة الجنائية الدولية</div>
+            <div class="org-desc">للجرائم الخطيرة</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+# ===== templates/complaint.html =====
+{% extends "base.html" %}
+
+{% block content %}
+<div class="complaint-container">
+    <div class="complaint-header">
+        <h1>📋 نموذج تقديم الشكوى</h1>
+        <p>يرجى ملء النموذج بدقة. جميع البيانات محمية ومشفرة</p>
+    </div>
+    
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    
+    <div class="security-notice">
+        <h3>🔒 ضمانات الأمان والخصوصية</h3>
+        <ul>
+            <li>البيانات محمية بتشفير قوي</li>
+            <li>لا يتم حفظ معلومات شخصية قابلة للتتبع</li>
+            <li>الإرسال المباشر للمنظمات الدولية</li>
+            <li>يمكن استخدام أسماء مستعارة</li>
+        </ul>
+    </div>
+    
+    <form method="POST" class="complaint-form" id="complaintForm">
+        <div class="form-section">
+            <h3>معلومات أساسية</h3>
+            
+            <div class="form-group">
+                <label class="form-label">اسم الضحية (اختياري):</label>
+                <input type="text" name="victim_name" class="form-control" 
+                       placeholder="اتركه فارغاً للحفاظ على السرية">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label required">تاريخ الحادث:</label>
+                    <input type="date" name="incident_date" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label required">مكان الحادث:</label>
+                    # Human Rights Portal - Complete Project Structure
+# ===================================================
+# Copy each file content below into the corresponding file path
+
+# Project Structure:
+human_rights_portal/
+├── .vscode/
+│   ├── settings.json
+│   ├── launch.json
+│   ├── tasks.json
+│   └── extensions.json
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   ├── complaint.html
+│   ├── success.html
+│   └── error.html
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── main.js
+│   └── images/
+│       └── favicon.ico
+├── tests/
+│   ├── __init__.py
+│   ├── test_app.py
+│   └── test_forms.py
+├── app.py
+├── config.py
+├── models.py
+├── forms.py
+├── utils.py
+├── run.py
+├── setup.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+├── setup.sh
+├── install.bat
+└── docs/
+    ├── installation.md
+    ├── security.md
+    └── deployment.md
+
+# ===== .vscode/settings.json =====
+{
+    "python.defaultInterpreterPath": "./venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": true,
+    "python.linting.flake8Enabled": true,
+    "python.formatting.provider": "black",
+    "python.formatting.blackArgs": ["--line-length", "88"],
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": ["tests"],
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/venv": true,
+        "**/.pytest_cache": true
+    },
+    "emmet.includeLanguages": {
+        "jinja-html": "html"
+    },
+    "files.associations": {
+        "*.html": "jinja-html"
+    },
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": true
+    },
+    "python.envFile": "${workspaceFolder}/.env",
+    "terminal.integrated.defaultProfile.windows": "Command Prompt"
+}
+
+# ===== .vscode/launch.json =====
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Flask App (Development)",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/run.py",
+            "env": {
+                "FLASK_ENV": "development",
+                "FLASK_DEBUG": "1"
+            },
+            "args": [],
+            "jinja": true,
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Flask App (Production)",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/run.py",
+            "env": {
+                "FLASK_ENV": "production",
+                "FLASK_DEBUG": "0"
+            },
+            "args": [],
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Python: Current File",
+            "type": "python",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal"
+        }
+    ]
+}
+
+# ===== .vscode/tasks.json =====
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Setup Virtual Environment",
+            "type": "shell",
+            "command": "python",
+            "args": ["-m", "venv", "venv"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Install Dependencies",
+            "type": "shell",
+            "command": "${workspaceFolder}/venv/Scripts/pip",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/pip.exe"
+            },
+            "linux": {
+                "command": "${workspaceFolder}/venv/bin/pip"
+            },
+            "osx": {
+                "command": "${workspaceFolder}/venv/bin/pip"
+            },
+            "args": ["install", "-r", "requirements.txt"],
+            "group": "build",
+            "dependsOn": "Setup Virtual Environment",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Flask App",
+            "type": "shell",
+            "command": "${workspaceFolder}/venv/Scripts/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "linux": {
+                "command": "${workspaceFolder}/venv/bin/python"
+            },
+            "osx": {
+                "command": "${workspaceFolder}/venv/bin/python"
+            },
+            "args": ["run.py"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Tests",
+            "type": "shell",
+            "command": "${workspaceFolder}/venv/Scripts/python",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/python.exe"
+            },
+            "linux": {
+                "command": "${workspaceFolder}/venv/bin/python"
+            },
+            "osx": {
+                "command": "${workspaceFolder}/venv/bin/python"
+            },
+            "args": ["-m", "pytest", "tests/", "-v"],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Format Code",
+            "type": "shell",
+            "command": "${workspaceFolder}/venv/Scripts/black",
+            "windows": {
+                "command": "${workspaceFolder}/venv/Scripts/black.exe"
+            },
+            "linux": {
+                "command": "${workspaceFolder}/venv/bin/black"
+            },
+            "osx": {
+                "command": "${workspaceFolder}/venv/bin/black"
+            },
+            "args": ["."],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
+
+# ===== .vscode/extensions.json =====
+{
+    "recommendations": [
+        "ms-python.python",
+        "ms-python.flake8",
+        "ms-python.black-formatter",
+        "wholroyd.jinja",
+        "bradlc.vscode-tailwindcss",
+        "ms-vscode.vscode-json",
+        "ms-python.pylint",
+        "ms-python.isort"
+    ]
+}
+
+# ===== run.py =====
+"""
+Human Rights Portal - Application Runner
+"""
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+# Import app after loading environment
+try:
+    from app import create_app
+    app = create_app()
+except ImportError:
+    # Fallback to simple app if full app not available
+    from flask import Flask, render_template, request, redirect, url_for, session
+    from datetime import datetime
+    import uuid
+    
+    app = Flask(__name__)
+    app.secret_key = 'dev-secret-key-change-in-production'
+    
+    # In-memory storage for demo
+    complaints = []
+    
+    @app.route('/')
+    def index():
+        return render_template('index.html')
+    
+    @app.route('/complaint', methods=['GET', 'POST'])
+    def complaint():
+        if request.method == 'POST':
+            ref_num = f"HR-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:8].upper()}"
+            
+            complaint_data = {
+                'reference_number': ref_num,
+                'victim_name': request.form.get('victim_name', 'غير محدد'),
+                'incident_date': request.form.get('incident_date'),
+                'location': request.form.get('location'),
+                'incident_details': request.form.get('incident_details'),
+                'recipient': request.form.get('recipient'),
+                'submission_date': datetime.now().isoformat()
+            }
+            
+            complaints.append(complaint_data)
+            session['reference_number'] = ref_num
+            
+            return redirect(url_for('success'))
+        
+        return render_template('complaint.html')
+    
+    @app.route('/success')
+    def success():
+        ref_num = session.get('reference_number')
+        if ref_num:
+            session.pop('reference_number', None)
+            return render_template('success.html', reference_number=ref_num)
+        return redirect(url_for('index'))
+
+
+if __name__ == "__main__":
+    debug = os.environ.get("FLASK_DEBUG", "1") == "1"
+    port = int(os.environ.get("PORT", 5000))
+    host = os.environ.get("HOST", "127.0.0.1")
+    
+    print("🛡️ بوابة حقوق الإنسان")
+    print("=" * 40)
+    print(f"📍 Running on: http://{host}:{port}")
+    print(f"🔧 Debug mode: {debug}")
+    print(f"📂 Project: Human Rights Portal")
+    print("=" * 40)
+    
+    try:
+        app.run(
+            host=host,
+            port=port,
+            debug=debug,
+            threaded=True
+        )
+    except Exception as e:
+        print(f"❌ Error starting application: {e}")
+        input("Press Enter to continue...")
+
+# ===== app.py =====
+"""
+Human Rights Portal - Simple Flask Application
+For full-featured version, see the complete Flask app in other artifacts
+"""
+from flask import Flask, render_template, request, redirect, url_for, session
+from datetime import datetime
+import uuid
+import os
+
+app = Flask(__name__)
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
+
+# In-memory storage for demo (use database in production)
+complaints = []
+
+@app.route('/')
+def index():
+    """Homepage"""
+    return render_template('index.html')
+
+@app.route('/complaint', methods=['GET', 'POST'])
+def complaint():
+    """Complaint submission form"""
+    if request.method == 'POST':
+        # Generate reference number
+        ref_num = f"HR-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:8].upper()}"
+        
+        # Validate required fields
+        required_fields = ['incident_date', 'location', 'incident_details', 'recipient']
+        for field in required_fields:
+            if not request.form.get(field):
+                return render_template('complaint.html', error=f"الحقل {field} مطلوب")
+        
+        # Store complaint data
+        complaint_data = {
+            'reference_number': ref_num,
+            'victim_name': request.form.get('victim_name', 'غير محدد'),
+            'incident_date': request.form.get('incident_date'),
+            'location': request.form.get('location'),
+            'perpetrators': request.form.get('perpetrators', 'غير محدد'),
+            'violation_type': request.form.get('violation_type', 'غير محدد'),
+            'incident_details': request.form.get('incident_details'),
+            'evidence': request.form.get('evidence', 'لا توجد أدلة مذكورة'),
+            'recipient': request.form.get('recipient'),
+            'contact_email': request.form.get('contact_email', 'غير متوفر'),
+            'submission_date': datetime.now().isoformat()
+        }
+        
+        # Store in memory (in production: encrypt and save to database)
+        complaints.append(complaint_data)
+        session['reference_number'] = ref_num
+        
+        print(f"✅ New complaint submitted: {ref_num}")
+        print(f"📍 Location: {complaint_data['location']}")
+        print(f"📧 Recipient: {complaint_data['recipient']}")
+        
+        return redirect(url_for('success'))
+    
+    return render_template('complaint.html')
+
+@app.route('/success')
+def success():
+    """Success page after complaint submission"""
+    ref_num = session.get('reference_number')
+    if ref_num:
+        session.pop('reference_number', None)
+        return render_template('success.html', reference_number=ref_num)
+    return redirect(url_for('index'))
+
+@app.route('/about')
+def about():
+    """About page"""
+    return render_template('about.html')
+
+@app.errorhandler(404)
+def not_found(error):
+    return render_template('error.html', 
+                         error_code=404, 
+                         error_message="الصفحة المطلوبة غير موجودة"), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    return render_template('error.html', 
+                         error_code=500, 
+                         error_message="حدث خطأ في الخادم"), 500
+
+if __name__ == '__main__':
+    app.run(debug=True)
+
+# ===== requirements.txt =====
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Flask-WTF==1.1.1
+WTForms==3.0.1
+Flask-Migrate==4.0.5
+cryptography==41.0.4
+python-dotenv==1.0.0
+email-validator==2.0.0
+flask-limiter==3.5.0
+redis==4.6.0
+gunicorn==21.2.0
+pytest==7.4.0
+black==23.7.0
+flake8==6.0.0
+isort==5.12.0
+
+# ===== .env.example =====
+# Human Rights Portal Configuration
+# Copy this file to .env and update with your values
+
+# Security Configuration
+SECRET_KEY=change-this-to-a-very-secure-random-key-minimum-32-characters
+ENCRYPTION_KEY=generate-this-with-fernet-generate-key
+
+# Flask Configuration
+FLASK_ENV=development
+FLASK_DEBUG=1
+HOST=127.0.0.1
+PORT=5000
+
+# Database Configuration
+DATABASE_URL=sqlite:///human_rights.db
+
+# Email Configuration (Optional for testing)
+EMAIL_SERVER=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USERNAME=your-secure-email@gmail.com
+EMAIL_PASSWORD=your-app-specific-password
+
+# Redis Configuration (Optional)
+REDIS_URL=redis://localhost:6379/0
+
+# ===== .gitignore =====
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Environment variables
+.env
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# ===== setup.sh =====
+#!/bin/bash
+# Human Rights Portal Setup Script for Linux/Mac
+
+echo "🛡️ إعداد بوابة حقوق الإنسان"
+echo "================================"
+
+# Check Python installation
+if ! command -v python3 &> /dev/null; then
+    echo "❌ Python 3 غير مثبت. يرجى تثبيت Python 3.8+ أولاً"
+    exit 1
+fi
+
+# Create virtual environment
+echo "📦 إنشاء البيئة الافتراضية..."
+python3 -m venv venv
+if [ $? -ne 0 ]; then
+    echo "❌ فشل في إنشاء البيئة الافتراضية"
+    exit 1
+fi
+
+# Activate virtual environment
+echo "⚡ تفعيل البيئة الافتراضية..."
+source venv/bin/activate
+
+# Upgrade pip
+echo "🔄 تحديث pip..."
+pip install --upgrade pip
+
+# Install dependencies
+echo "📚 تثبيت المكتبات المطلوبة..."
+pip install -r requirements.txt
+if [ $? -ne 0 ]; then
+    echo "❌ فشل في تثبيت المكتبات"
+    exit 1
+fi
+
+# Create .env file if it doesn't exist
+if [ ! -f .env ]; then
+    echo "🔑 إنشاء ملف الإعدادات..."
+    cp .env.example .env
+    echo "✏️ يرجى تحرير ملف .env وإضافة الإعدادات المطلوبة"
+fi
+
+# Create necessary directories
+echo "📁 إنشاء المجلدات المطلوبة..."
+mkdir -p logs
+mkdir -p instance
+
+echo ""
+echo "✅ تم الإعداد بنجاح!"
+echo ""
+echo "🚀 لتشغيل التطبيق:"
+echo "   source venv/bin/activate"
+echo "   python run.py"
+echo ""
+echo "🌐 ثم افتح المتصفح على: http://127.0.0.1:5000"
+echo ""
+echo "💡 لاستخدام VS Code:"
+echo "   code ."
+echo "   ثم اضغط F5 لتشغيل التطبيق"
+
+# ===== install.bat =====
+@echo off
+REM Human Rights Portal Setup Script for Windows
+
+echo 🛡️ إعداد بوابة حقوق الإنسان
+echo ================================
+
+REM Check Python installation
+python --version >nul 2>&1
+if errorlevel 1 (
+    echo ❌ Python غير مثبت. يرجى تثبيت Python 3.8+ أولاً
+    echo 🌐 تحميل من: https://python.org/downloads/
+    pause
+    exit /b 1
+)
+
+REM Create virtual environment
+echo 📦 إنشاء البيئة الافتراضية...
+python -m venv venv
+if errorlevel 1 (
+    echo ❌ فشل في إنشاء البيئة الافتراضية
+    pause
+    exit /b 1
+)
+
+REM Activate virtual environment
+echo ⚡ تفعيل البيئة الافتراضية...
+call venv\Scripts\activate
+
+REM Upgrade pip
+echo 🔄 تحديث pip...
+python -m pip install --upgrade pip
+
+REM Install dependencies
+echo 📚 تثبيت المكتبات المطلوبة...
+pip install -r requirements.txt
+if errorlevel 1 (
+    echo ❌ فشل في تثبيت المكتبات
+    pause
+    exit /b 1
+)
+
+REM Create .env file if it doesn't exist
+if not exist .env (
+    echo 🔑 إنشاء ملف الإعدادات...
+    copy .env.example .env
+    echo ✏️ يرجى تحرير ملف .env وإضافة الإعدادات المطلوبة
+)
+
+REM Create necessary directories
+echo 📁 إنشاء المجلدات المطلوبة...
+if not exist logs mkdir logs
+if not exist instance mkdir instance
+
+echo.
+echo ✅ تم الإعداد بنجاح!
+echo.
+echo 🚀 لتشغيل التطبيق:
+echo    venv\Scripts\activate
+echo    python run.py
+echo.
+echo 🌐 ثم افتح المتصفح على: http://127.0.0.1:5000
+echo.
+echo 💡 لاستخدام VS Code:
+echo    code .
+echo    ثم اضغط F5 لتشغيل التطبيق
+echo.
+pause

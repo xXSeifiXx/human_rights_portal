@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-icon">⚠️</div>
+    <h1>خطأ {{ error_code }}</h1>
+    <p class="error-message">{{ error_message }}</p>
+    
+    {% if error_code == 429 %}
+        <div class="error-details">
+            <h3>تم تجاوز الحد المسموح</h3>
+            <p>لحماية النظام من الإساءة، يوجد حد أقصى لعدد الطلبات.</p>
+            <p>يرجى الانتظار قليلاً ثم المحاولة مرة أخرى.</p>
+        </div>
+    {% elif error_code == 500 %}
+        <div class="error-details">
+            <h3>خطأ في الخادم</h3>
+            <p>نعتذر، حدث خطأ تقني في النظام.</p>
+            <p>يرجى المحاولة مرة أخرى خلال بضع دقائق.</p>
+        </div>
+    {% elif error_code == 404 %}
+        <div class="error-details">
+            <h3>الصفحة غير موجودة</h3>
+            <p>الصفحة التي تبحث عنها غير متوفرة.</p>
+            <p>تحقق من الرابط أو عد للصفحة الرئيسية.</p>
+        </div>
+    {% endif %}
+    
+    <div class="error-actions">
+        <a href="{{ url_for('index') }}" class="btn btn-primary">العودة للرئيسية</a>
+        <button onclick="history.back()" class="btn btn-secondary">الصفحة السابقة</button>
+    </div>
+</div>
+{% endblock %}
